@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lydia Z., software engineer</title>
+<meta name="claude:search" content="A software engineer's one-page portfolio built around one project, Flourish and Blotts, a full-stack fan-made web shop. Drag a 3D book, watch three short demos, and see how the renderer, analytics and typesetting work. Deep red and white.">
+<meta name="description" content="The portfolio of Lydia Z., a software engineer. Featured work: Flourish & Blotts, a full-stack web shop with 3D books you can open.">
+<meta name="theme-color" content="#6d1524">
+<meta property="og:title" content="Lydia Z., software engineer">
+<meta property="og:description" content="Featured work: Flourish & Blotts, a full-stack web shop with 3D books you can open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lydiazly.github.io/lydiazly/">
+<meta property="og:image" content="https://lydiazly.github.io/lydiazly/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d1524'/%3E%3Cpath d='M11 7v18h11' fill='none' stroke='%23f0c66b' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/turn/0.webp">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <b>Lydia Z.</b>
+    <a href="#features">Features</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#stack">Stack</a>
+    <a href="https://github.com/lydiazly">GitHub</a>
+  </nav>
+  <div class="intro">
+    <h1>Hi, I'm Lydia Z., a software engineer.</h1>
+    <p>In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley. This is the web shop I built for them, with 109 books you can pick up and open.</p>
+    <a class="btn" href="https://flourishandblotts.pages.dev">Visit the shop</a>
+  </div>
+  <div class="turn" id="turn" role="slider" tabindex="0" aria-label="Turn the book" aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0 degrees">
+    <img id="book" src="assets/turn/0.webp" width="914" height="900" alt="A green cloth-bound book with gold lettering: Fantastic Beasts and Where to Find Them" draggable="false">
+    <span id="hint">Drag to turn the book</span>
+  </div>
+</header>
+
+<main id="main">
+<section class="band" id="features">
+  <h2>Three things to try in the shop</h2>
+  <article class="wide">
+    <figure><video src="assets/wall.mp4" poster="assets/wall.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="A brick is tapped, light runs along the mortar, and the wall opens onto the back office"></video></figure>
+    <div>
+      <h3>Tap the right brick</h3>
+      <p>The staff entrance is a brick wall. It opens onto a back office with orders, returns, stock and live traffic. When it rains or snows in London, it does here too.</p>
+      <a href="https://flourishandblotts.pages.dev/admin/">Find the brick</a>
+    </div>
+  </article>
+  <div class="pair">
+    <article>
+      <figure><video src="assets/diary.mp4" poster="assets/diary.jpg" width="1280" height="736" muted loop playsinline preload="none" aria-label="A line is written in a diary, the ink sinks in, and an answer appears in handwriting"></video></figure>
+      <h3>Write in the diary</h3>
+      <p>The ink sinks in and an LLM writes back. The site doesn't store what you write.</p>
+      <a href="https://flourishandblotts.pages.dev/en/guide/diary-that-writes-back/">Write a line</a>
+    </article>
+    <article>
+      <figure><video src="assets/lumos.mp4" poster="assets/lumos.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Lumos is typed in the search box, the page goes dark and the pointer becomes a light"></video></figure>
+      <h3>Search for “Lumos”</h3>
+      <p>The search box knows spells, in all four languages.</p>
+      <a href="https://flourishandblotts.pages.dev/en/">Cast it</a>
+    </article>
+  </div>
+</section>
+
+<div id="engineering">
+<section class="band red">
+  <div class="split">
+    <h2>One renderer draws every book</h2>
+    <p>Browsers cap WebGL contexts, so a 3D canvas per book doesn't scale. One three.js renderer draws them in turn and copies each frame to a plain 2D canvas. Shelf books render once, then free their textures.</p>
+  </div>
+  <div class="shelf" id="shelf" role="img" aria-label="Seven books from the shop, each with its own binding and cover"></div>
+</section>
+
+<section class="band">
+  <div class="split">
+    <div>
+      <h2>No database write per visitor</h2>
+      <p>Each server instance counts visits in memory and sends them to the database as one batch every 15 to 20 seconds. If a write fails, it keeps the counts and backs off.</p>
+    </div>
+    <div class="sim">
+      <dl>
+        <div><dt>Visits</dt><dd id="visits">0</dd></div>
+        <div><dt>Database batches</dt><dd id="writes">0</dd></div>
+      </dl>
+      <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      <p id="state" role="status">Nothing waiting</p>
+      <button class="btn" id="send" type="button">Send 1,000 visits</button>
+      <small>A sped-up simulation of one instance.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="split">
+    <div>
+      <h2>Covers are typeset in the browser</h2>
+      <p>Cloth, foil and lettering are drawn on a canvas, along with the maps that catch the light. A new language needs a translation, not new artwork.</p>
+      <div class="langs" id="langs" role="group" aria-label="Cover language">
+        <button type="button" data-l="en" aria-pressed="true">English</button>
+        <button type="button" data-l="zh-hans" lang="zh-Hans" aria-pressed="false">简体中文</button>
+        <button type="button" data-l="zh-hant" lang="zh-Hant" aria-pressed="false">繁體中文</button>
+        <button type="button" data-l="ja" lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+    <img class="cover" id="cover" src="assets/cover-en.webp" width="772" height="760" loading="lazy" alt="The book's cover in English">
+  </div>
+</section>
+</div>
+
+<section class="band" id="stack">
+  <h2>The full stack</h2>
+  <ol class="flow">
+    <li><h3>Browser</h3><p>Preact, Signals, three.js, GLSL</p><p>Responsive, with keyboard and reduced-motion support</p></li>
+    <li><h3>Edge</h3><p>Cloudflare Pages</p><p>500+ pre-rendered pages with structured data, in four languages</p></li>
+    <li><h3>API</h3><p>Serverless functions</p><p>Input allow-lists, origin checks, rate limits and caching</p></li>
+    <li><h3>Data and AI</h3><p>D1 (SQLite), Workers AI</p><p>A daily AI budget, with a rule-based assistant as backup</p></li>
+  </ol>
+  <dl class="tools">
+    <div><dt>Delivery</dt><dd>esbuild, content-hashed files, deployed on every push to main</dd></div>
+    <div><dt>Artwork</dt><dd>A Python pipeline with Gemini, ffmpeg and Blender</dd></div>
+    <div><dt>Code</dt><dd>Written with Claude Code</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="band red">
+  <div class="split story">
+    <h2>How I got the job in Diagon Alley</h2>
+    <p>I asked Weasleys' Wizard Wheezes if they needed a full-stack developer. They wanted someone to stack the shelves. So I tried Flourish &amp; Blotts, who had lost two hundred copies of <i>The Invisible Book of Invisibility</i> and asked if I could make a search box. The shop is online now. The books are still missing.</p>
+  </div>
+  <p class="end"><a href="https://flourishandblotts.pages.dev">Visit the shop</a> <a href="https://github.com/lydiazly">GitHub</a></p>
+  <small>Flourish &amp; Blotts is a non-commercial fan project with a simulated checkout. It takes no payments or donations, and isn't affiliated with or endorsed by J.K. Rowling, her publishers or Warner Bros.</small>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
