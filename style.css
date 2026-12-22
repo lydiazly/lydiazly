@@ -73,7 +73,8 @@ article a{display:inline-flex;align-items:center;min-height:44px}
 .flow p:first-of-type{color:var(--gold);font-weight:600}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:20px clamp(20px,3vw,48px);margin-top:36px}
 .tools dt{font-weight:600}.tools dd{color:var(--soft)}
-footer.band{padding-block:48px}
+footer.band{padding-block:clamp(56px,7vw,96px) 48px}
+.red .story{align-items:start;margin-bottom:clamp(44px,6vw,80px)}.story p{font-size:19px}
 .end{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:14px;font-size:19px}.end a{display:inline-flex;align-items:center;min-height:44px}
 footer small{display:block;max-width:76ch}
 
