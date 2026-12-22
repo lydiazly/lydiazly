@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lydia Z., software engineer</title>
-<meta name="claude:search" content="A software engineer's one-page portfolio built around one project, Flourish and Blotts, a full-stack fan-made web shop. Watch three short demos, and see how the renderer, analytics and typesetting work. Ink blue on pale lavender.">
+<meta name="claude:search" content="A software engineer's one-page portfolio built around one project, Flourish and Blotts, a full-stack fan-made web shop. Watch short demos, and read three engineering problems with their approach and result. Ink blue on pale lavender.">
 <meta name="description" content="The portfolio of Lydia Z., a software engineer. Featured work: Flourish & Blotts, a full-stack web shop with 3D books you can open.">
 <meta name="theme-color" content="#2c2654">
 <link rel="canonical" href="https://lydiaz.pages.dev/">
@@ -26,51 +26,42 @@
 <header class="hero">
   <nav aria-label="Main">
     <b>Lydia Z.</b>
-    <a href="#features">Features</a>
+    <a href="#project">Project</a>
     <a href="#engineering">Engineering</a>
     <a href="#stack">Stack</a>
     <a href="https://github.com/lydiazly">GitHub</a>
   </nav>
   <div class="intro">
     <h1>Hi, I'm Lydia Z., a software engineer.</h1>
-    <p>In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley. This is the web shop I built for them, with 109 books you can pick up and open.</p>
-    <a class="btn" href="https://flourishandblotts.pages.dev">Visit the shop</a>
+    <p class="tag">Nature lover / Bug handler</p>
+    <p>In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley.</p>
+    <a class="btn" href="#project">See what I built</a>
   </div>
   <img class="portrait" src="assets/portrait.svg" width="800" height="700" alt="Lydia Z.'s self-portrait, a line drawing: a little wizard in a pointed hat holding up a glowing laptop">
 </header>
 
 <main id="main">
-<section class="band" id="features">
-  <h2>Three things to try in the shop</h2>
-  <article class="wide">
-    <figure><video src="assets/wall.mp4" poster="assets/wall.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="A brick is tapped, light runs along the mortar, and the wall opens onto the back office"></video></figure>
-    <div>
-      <h3>Tap the right brick</h3>
-      <p>The staff entrance is a brick wall. It opens onto a back office with orders, returns, stock and live traffic. When it rains or snows in London, it does here too.</p>
-      <a href="https://flourishandblotts.pages.dev/admin/">Find the brick</a>
-    </div>
-  </article>
-  <div class="pair">
-    <article>
-      <figure><video src="assets/diary.mp4" poster="assets/diary.jpg" width="1280" height="736" muted loop playsinline preload="none" aria-label="A line is written in a diary, the ink sinks in, and an answer appears in handwriting"></video></figure>
-      <h3>Write in the diary</h3>
-      <p>The ink sinks in and an LLM writes back. The site doesn't store what you write.</p>
-      <a href="https://flourishandblotts.pages.dev/en/guide/diary-that-writes-back/">Write a line</a>
-    </article>
-    <article>
-      <figure><video src="assets/lumos.mp4" poster="assets/lumos.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Lumos is typed in the search box, the page goes dark and the pointer becomes a light"></video></figure>
-      <h3>Search for “Lumos”</h3>
-      <p>The search box knows spells, in all four languages.</p>
-      <a href="https://flourishandblotts.pages.dev/en/">Cast it</a>
-    </article>
-  </div>
+<section class="band" id="project">
+  <h2>Flourish &amp; Blotts</h2>
+  <p class="lead">A web shop with 109 books you can pick up, turn around and open. I took it from the first idea to production.</p>
+  <figure><video src="assets/book.mp4" poster="assets/book.jpg" width="1216" height="744" muted loop playsinline preload="none" aria-label="A 3D book is turned around, opened, and a page is turned"></video></figure>
+  <dl class="facts">
+    <div><dt>What I did</dt><dd>Design, front end, back end and deployment</dd></div>
+    <div><dt>Built with</dt><dd>Preact, three.js, Cloudflare Functions, D1 and Workers AI</dd></div>
+    <div><dt>Languages</dt><dd>English, Japanese, Simplified and Traditional Chinese</dd></div>
+    <div class="go"><a class="btn" href="https://flourishandblotts.pages.dev">Visit the shop</a></div>
+  </dl>
 </section>
 
 <div id="engineering">
 <section class="band dark">
   <div class="split">
-    <h2>One renderer draws every book</h2>
-    <p>Browsers cap WebGL contexts, so a 3D canvas per book doesn't scale. One three.js renderer draws them in turn and copies each frame to a plain 2D canvas. Shelf books render once, then free their textures.</p>
+    <h2>One WebGL context for every book</h2>
+      <dl class="par">
+        <div><dt>Problem</dt><dd>Browsers limit how many WebGL contexts a page can have. A 3D canvas for each book would soon run out.</dd></div>
+        <div><dt>Approach</dt><dd>One three.js renderer draws the books in turn and copies each frame to a plain 2D canvas.</dd></div>
+        <div><dt>Result</dt><dd>Every book on the page shares one context. Shelf books render once, then free their textures.</dd></div>
+      </dl>
   </div>
   <div class="shelf" id="shelf" role="img" aria-label="Seven books from the shop, each with its own binding and cover"></div>
 </section>
@@ -78,8 +69,12 @@
 <section class="band">
   <div class="split">
     <div>
-      <h2>No database write per visitor</h2>
-      <p>Each server instance counts visits in memory and sends them to the database as one batch every 15 to 20 seconds. If a write fails, it keeps the counts and backs off.</p>
+      <h2>Traffic can spike without flooding the database</h2>
+      <dl class="par">
+        <div><dt>Problem</dt><dd>The shop counts real visits. Writing each one could use up the database's daily limit on a busy day.</dd></div>
+        <div><dt>Approach</dt><dd>Each server instance counts in memory and sends one batch every 15 to 20 seconds.</dd></div>
+        <div><dt>Result</dt><dd>A busy instance writes no more often than a quiet one. If a write fails, it keeps the counts and backs off.</dd></div>
+      </dl>
     </div>
     <div class="sim">
       <dl>
@@ -97,8 +92,12 @@
 <section class="band tint">
   <div class="split">
     <div>
-      <h2>Covers are typeset in the browser</h2>
-      <p>Cloth, foil and lettering are drawn on a canvas, along with the maps that catch the light. A new language needs a translation, not new artwork.</p>
+      <h2>One cover design, four languages</h2>
+      <dl class="par">
+        <div><dt>Problem</dt><dd>109 covers in four languages would mean 436 pieces of artwork.</dd></div>
+        <div><dt>Approach</dt><dd>The browser typesets each cover on a canvas, with the maps that make cloth and foil catch the light.</dd></div>
+        <div><dt>Result</dt><dd>A new language needs a translation, not new artwork.</dd></div>
+      </dl>
       <div class="langs" id="langs" role="group" aria-label="Cover language">
         <button type="button" data-l="en" aria-pressed="true">English</button>
         <button type="button" data-l="zh-hans" lang="zh-Hans" aria-pressed="false">简体中文</button>
@@ -112,7 +111,7 @@
 </div>
 
 <section class="band" id="stack">
-  <h2>The full stack</h2>
+  <h2>How it fits together</h2>
   <ol class="flow">
     <li><h3>Browser</h3><p>Preact, Signals, three.js, GLSL</p><p>Responsive, with keyboard and reduced-motion support</p></li>
     <li><h3>Edge</h3><p>Cloudflare Pages</p><p>500+ pre-rendered pages with structured data, in four languages</p></li>
@@ -124,6 +123,40 @@
     <div><dt>Artwork</dt><dd>A Python pipeline with Gemini, ffmpeg and Blender</dd></div>
     <div><dt>Code</dt><dd>Written with Claude Code</dd></div>
   </dl>
+</section>
+
+<section class="band tint">
+  <h2>Three things to try</h2>
+  <div class="trio">
+    <article>
+      <figure><video src="assets/wall.mp4" poster="assets/wall.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="A brick is tapped, light runs along the mortar, and the wall opens onto the back office"></video></figure>
+      <h3>Tap the right brick</h3>
+      <p>The staff entrance is a brick wall. Behind it is a back office with live traffic.</p>
+      <a href="https://flourishandblotts.pages.dev/admin/">Find the brick</a>
+    </article>
+    <article>
+      <figure><video src="assets/diary.mp4" poster="assets/diary.jpg" width="1280" height="736" muted loop playsinline preload="none" aria-label="A line is written in a diary, the ink sinks in, and an answer appears in handwriting"></video></figure>
+      <h3>Write in the diary</h3>
+      <p>The ink sinks in and an LLM writes back.</p>
+      <a href="https://flourishandblotts.pages.dev/en/guide/diary-that-writes-back/">Write a line</a>
+    </article>
+    <article>
+      <figure><video src="assets/lumos.mp4" poster="assets/lumos.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="Lumos is typed in the search box, the page goes dark and the pointer becomes a light"></video></figure>
+      <h3>Search for “Lumos”</h3>
+      <p>The search box knows spells, in all four languages.</p>
+      <a href="https://flourishandblotts.pages.dev/en/">Cast it</a>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <div class="split top">
+    <h2>What I'd improve next</h2>
+    <ul class="next">
+      <li><h3>Automated tests</h3><p>The shop has none yet. Price rules and visit counting come first.</p></li>
+      <li><h3>Recovery after a GPU reset</h3><p>If the browser drops the WebGL context, the books stay still until you reload.</p></li>
+    </ul>
+  </div>
 </section>
 </main>
 
