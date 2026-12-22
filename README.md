@@ -1,6 +1,6 @@
 # Hi, I'm Lydia
 
-I'm a software engineer. I build for the web, from WebGL in the browser to functions at the edge.
+I'm a software engineer.
 
 ## Flourish & Blotts
 
@@ -28,9 +28,11 @@ An online shop for the bookshop in Diagon Alley, with 109 books you can pick up,
 
 | [![A 3D book with a cloth cover and gold foil lettering](images/flourish-book.jpg)](https://flourishandblotts.pages.dev/en/book/fb/) | [![The staff entrance: a brick wall and a dustbin](images/flourish-wall.jpg)](https://flourishandblotts.pages.dev/admin/) |
 |---|---|
-| Drag to turn it, click to open it. | The staff entrance. I modelled the wall in Blender with Python, and it shows London's current rain or snow. Tap the right brick to get in. |
+| Drag to turn it, click to open it. | The staff entrance. The wall is modelled in Blender with Python scripts, and it shows London's current rain or snow. Tap the right brick to get in. |
 
-Most of the illustrations and clips are AI-generated. I wrote a Python pipeline around the Gemini API for them, with cost estimates, resumable runs and ffmpeg post-processing.
+### Built with AI
+
+I wrote the code with Claude Code. Most of the illustrations and clips were generated with Gemini, through a Python pipeline that handles cost estimates, resumable runs and ffmpeg post-processing.
 
 The source is private, but the site is open to everyone, back office included.
 
