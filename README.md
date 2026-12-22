@@ -4,36 +4,68 @@ I'm a software engineer.
 
 ## Flourish & Blotts
 
-An online shop for the bookshop in Diagon Alley, with 109 books you can pick up, turn around and open. Four languages, prices in Galleons, no real checkout.
+The Diagon Alley bookshop, built as a full-stack web app. 109 books you can pick up and open, four languages, a demo checkout, and a back office behind a brick wall.
 
-**[flourishandblotts.pages.dev](https://flourishandblotts.pages.dev)**
+**[Visit the shop →](https://flourishandblotts.pages.dev)**
 
-[![The Flourish & Blotts home page, with a 3D book in the carousel](images/flourish-home.jpg)](https://flourishandblotts.pages.dev/en/)
+[![Turning a 3D book around, opening it and turning a page](images/book.gif)](https://flourishandblotts.pages.dev/en/book/fb/)
 
-**Stack:** Preact + Signals, three.js, GLSL, esbuild, Cloudflare Pages Functions, D1, Workers AI. No build step in development.
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://flourishandblotts.pages.dev/admin/"><img src="images/wall.gif" width="100%" alt="Tapping a brick opens the wall onto the back office"></a><br><b>Tap the right brick</b> to reach the back office. It rains or snows there when it does in London.</td>
+<td width="50%" valign="top"><a href="https://flourishandblotts.pages.dev/en/guide/diary-that-writes-back/"><img src="images/diary.gif" width="100%" alt="Writing in a diary, which writes an answer back"></a><br><b>Write in the diary</b> and an LLM writes back. The site doesn't store what you write.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://flourishandblotts.pages.dev/en/"><img src="images/lumos.gif" width="100%" alt="Typing Lumos in the search box darkens the page, and the pointer becomes a light"></a><br><b>Type "Lumos" in the search box.</b> Spells work in all four languages.</td>
+<td width="50%" valign="top"><a href="https://flourishandblotts.pages.dev/en/"><img src="images/flourish-home.jpg" width="100%" alt="The shop's home page"></a><br><b>Tap the teacup</b> on the home page to read today's tea leaves.</td>
+</tr>
+</table>
 
-### How it works
+### Architecture
 
-**One WebGL context for every book.** Browsers cap how many contexts a page can have, so a canvas per book was never going to work. All the books share one renderer, and each frame is copied to that book's own 2D canvas. Shelf cards render once and free their textures. Only books that are on screen and interactive stay in the render loop.
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI["Preact + Signals"]
+    GL["three.js + GLSL"]
+  end
+  subgraph Cloudflare
+    CDN["Pages: 500+ static pages"]
+    API["Pages Functions: REST API"]
+    DB[("D1 (SQLite)")]
+    AI["Workers AI"]
+  end
+  UI --- GL
+  CDN --> UI
+  UI <--> API
+  API <--> DB
+  API <--> AI
+  API --> W["Weather API"]
+```
 
-**Covers are drawn in code.** Cloth grain, foil stamping and lettering go onto a canvas at runtime, which also produces the normal and roughness/metalness maps. That way a title can be re-set in another language without exporting a single texture. The illustrations on the covers can play video, through a patched three.js material.
-
-**Analytics that fit in a free tier.** Hits are tallied in memory and flushed to D1 about every 20 seconds, in at most three upserts per batch however many visitors there are. If D1 fails, the counts are kept and the writes back off. It stores daily totals only: no cookies, IP addresses or user IDs.
-
-**An LLM assistant that can fail quietly.** It runs on Workers AI with per-visitor limits, a shared daily budget and cached first questions. When it's over budget, slow or down, a rule-based helper in the browser answers instead.
-
-**Static pages for search and link previews.** The build writes 500+ HTML pages, one per book, shelf and guide in each language, with their own metadata and structured data. The app takes over once it loads.
-
-**Simplified to Traditional Chinese is more than a character swap.** Taiwan has its own published translation, with different names for people, places and books. A script runs OpenCC first, then a name table on top.
-
-| [![A 3D book with a cloth cover and gold foil lettering](images/flourish-book.jpg)](https://flourishandblotts.pages.dev/en/book/fb/) | [![The staff entrance: a brick wall and a dustbin](images/flourish-wall.jpg)](https://flourishandblotts.pages.dev/admin/) |
+| Layer | What's in it |
 |---|---|
-| Drag to turn it, click to open it. | The staff entrance. The wall is modelled in Blender with Python scripts, and it shows London's current rain or snow. Tap the right brick to get in. |
+| **Frontend** | Preact, Signals, code splitting, responsive layout, keyboard and reduced-motion support |
+| **3D** | three.js, custom GLSL, covers and material maps generated at runtime |
+| **Backend** | Serverless REST API for analytics, the AI assistant and weather |
+| **Data** | D1 (SQLite), batched upserts, edge and in-memory caching |
+| **AI** | Workers AI with rate limits, a daily budget, model fallback and a rule-based backup |
+| **Security and privacy** | Input allow-lists, origin checks, no cookies, no stored IP addresses |
+| **SEO and i18n** | Pre-rendered pages, structured data; English, Simplified and Traditional Chinese, Japanese |
+| **Delivery** | esbuild, content-hashed assets, deploy on push to `main` |
+| **Asset pipeline** | Python, Gemini API, ffmpeg, Blender scripts |
+
+### Engineering choices
+
+- **One WebGL context for every book.** Browsers cap contexts, so one renderer draws every book and copies the frames to 2D canvases. Shelf books render once, then free their textures.
+- **No database write per visitor.** Each server instance counts hits in memory and sends D1 one batch every 15–20 seconds, with at most three statements. If a write fails, it keeps the counts and backs off.
+- **The assistant degrades gracefully.** If the model is slow, down or over budget, a rule-based helper in the browser takes over.
+- **Covers are typeset in the browser.** A new language needs a translation, not new artwork:
+
+![The same book on a phone in English, Simplified Chinese, Traditional Chinese and Japanese](images/languages.jpg)
 
 ### Built with AI
 
-I wrote the code with Claude Code. Most of the illustrations and clips were generated with Gemini, through a Python pipeline that handles cost estimates, resumable runs and ffmpeg post-processing.
+I wrote the code with Claude Code and made most of the artwork with Gemini. The source is private.
 
-The source is private, but the site is open to everyone, back office included.
-
-<sub>Flourish & Blotts is a non-commercial fan project. It takes no payments or donations, and isn't affiliated with or endorsed by J.K. Rowling, her publishers or Warner Bros.</sub>
+<sub>A non-commercial fan project. It takes no payments or donations, and isn't affiliated with or endorsed by J.K. Rowling, her publishers or Warner Bros.</sub>
