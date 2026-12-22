@@ -30,10 +30,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;tex
 nav a:hover{text-decoration:underline}
 .intro{align-self:center;padding-bottom:9vh}
 .intro p{margin-top:20px;font-size:19px;max-width:44ch}
-.turn{align-self:center;justify-self:center;width:min(100%,74svh);position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding-bottom:44px}
-.turn:active{cursor:grabbing}
-.turn img{width:100%;-webkit-mask:linear-gradient(#000 93%,transparent);mask:linear-gradient(#000 93%,transparent);pointer-events:none}
-.turn span{position:absolute;inset:auto 0 18px;text-align:center;font-size:15px;transition:opacity .4s}
+.portrait{align-self:center;justify-self:center;width:min(100%,84svh);padding-bottom:9vh}
 
 figure{position:relative;border-radius:8px;overflow:hidden;background:var(--ink)}
 figure button{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgb(29 17 19/.78);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -82,7 +79,7 @@ footer small{display:block;max-width:76ch}
   .hero{grid-template:auto auto auto/minmax(0,1fr);min-height:0}
   nav{gap:0 18px;font-size:15px}
   .intro{padding-block:22px 0}
-  .turn{width:min(100%,460px)}
+  .portrait{width:min(100%,460px);padding-block:36px 52px}
   .wide,.split{grid-template-columns:minmax(0,1fr)}
   .shelf{grid-template-columns:repeat(4,1fr);row-gap:6px}
   .shelf img:nth-child(n+5){display:none}

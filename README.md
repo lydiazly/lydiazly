@@ -4,7 +4,7 @@ I'm a software engineer. In a parallel universe, I'm the full-stack engineer at 
 
 [![Turning a 3D book around, opening it and turning a page](images/book.gif)](https://flourishandblotts.pages.dev)
 
-**[See how it works in my portfolio →](https://lydiazly.github.io/lydiazly/)**
+**[See how it works in my portfolio →](https://lydiaz.pages.dev)**
 
 **[Flourish & Blotts](https://flourishandblotts.pages.dev)** is the web shop I built for them, with 109 books you can pick up and open.
 

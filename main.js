@@ -3,61 +3,6 @@
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- the book in the hero: 36 frames of one full turn, rendered by the shop's own 3D engine ----------
-{
-  const N = 36, turn = $('turn'), book = $('book'), frames = [book.src];
-  let at = 0, shown = 0, speed = 0, drag = null, raf = 0;
-  const show = () => {
-    const i = ((Math.round(at) % N) + N) % N;
-    if (i === shown || !frames[i]) return;
-    shown = i; book.src = frames[i];
-    turn.setAttribute('aria-valuenow', i * 10); turn.setAttribute('aria-valuetext', i * 10 + ' degrees');
-  };
-  const coast = () => {
-    raf = 0; at += speed; speed *= .94; show();
-    if (Math.abs(speed) > .02) raf = requestAnimationFrame(coast);
-  };
-  const load = () => Promise.all(Array.from({ length: N - 1 }, (_, k) => {
-    const im = new Image(), src = `assets/turn/${k + 1}.webp`; im.src = src;
-    return im.decode().then(() => { frames[k + 1] = im.src; keep.push(im); }, () => {});
-  }));
-  const keep = [];   // decoded images stay in memory, so a turn never flickers
-  const started = () => { $('hint').style.opacity = 0; };
-  turn.addEventListener('pointerdown', e => {
-    if (drag) return;
-    drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp }; speed = 0; cancelAnimationFrame(raf); raf = 0;
-    turn.setPointerCapture(e.pointerId);
-  });
-  turn.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const d = (e.clientX - drag.x) / turn.clientWidth * N * .8, dt = Math.max(1, e.timeStamp - drag.t);
-    at += d; speed = d / dt * 16; drag.x = e.clientX; drag.t = e.timeStamp; show();
-    if (d) started();
-  });
-  const up = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (e.timeStamp - drag.t > 60 || calm) speed = 0;
-    speed = Math.max(-1.2, Math.min(1.2, speed)); drag = null;
-    if (speed && !raf) raf = requestAnimationFrame(coast);
-  };
-  turn.addEventListener('pointerup', up); turn.addEventListener('pointercancel', up);
-  turn.addEventListener('keydown', e => {
-    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (!k) return;
-    e.preventDefault(); speed = 0; at = Math.round(at) + k; show(); started();
-  });
-  // the other frames wait until the page has loaded; then the book swings a little to show that it turns
-  addEventListener('load', () => load().then(() => {
-    if (calm || drag || at) return;
-    const t0 = performance.now(), swing = now => {
-      if (drag || speed) return;
-      const p = Math.min(1, (now - t0) / 2200); at = Math.sin(p * Math.PI) * 5 * (p < 1 ? 1 : 0); show();
-      if (p < 1) requestAnimationFrame(swing);
-    };
-    requestAnimationFrame(swing);
-  }));
-}
-
 // ---------- demos: play while on screen, with a pause button ----------
 {
   const ICON = { pause: '<path d="M3 2h4v14H3zM11 2h4v14h-4z"/>', play: '<path d="M4 1.5v15L16.5 9z"/>' };
