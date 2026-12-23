@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lydia Z., software engineer</title>
-<meta name="claude:search" content="A software engineer's one-page portfolio built around one project, Flourish and Blotts, a full-stack fan-made web shop. Watch short demos, and read three engineering problems with their approach and result. Ink blue on pale lavender.">
-<meta name="description" content="The portfolio of Lydia Z., a software engineer. Featured work: Flourish & Blotts, a full-stack web shop with 3D books you can open.">
+<meta name="claude:search" content="A software engineer's one-page portfolio built around one project, Flourish and Blotts, a full-stack fan-made online store. Catch hand-drawn bugs, watch short demos, and read three engineering problems with their approach and result. Ink blue on pale lavender.">
+<meta name="description" content="The portfolio of Lydia Z., a software engineer. Featured work: Flourish & Blotts, a full-stack online store with 3D books you can open.">
 <meta name="theme-color" content="#2c2654">
 <link rel="canonical" href="https://lydiaz.pages.dev/">
 <meta property="og:title" content="Lydia Z., software engineer">
-<meta property="og:description" content="Featured work: Flourish & Blotts, a full-stack web shop with 3D books you can open.">
+<meta property="og:description" content="Featured work: Flourish & Blotts, a full-stack online store with 3D books you can open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lydiaz.pages.dev/">
 <meta property="og:image" content="https://lydiaz.pages.dev/assets/og.jpg">
@@ -34,22 +34,33 @@
   <div class="intro">
     <h1>Hi, I'm Lydia Z., a software engineer.</h1>
     <p class="tag">Nature lover / Bug catcher</p>
-    <p>In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley.</p>
+    <p>In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley. In this one, I built their online store.</p>
     <a class="btn" href="#project">See what I built</a>
   </div>
-  <img class="portrait" src="assets/portrait.svg" width="800" height="700" alt="Lydia Z.'s self-portrait, a line drawing: a little wizard in a pointed hat holding up a glowing laptop">
+  <div class="catch">
+    <div class="portrait" id="portrait" role="img" aria-label="Lydia Z.'s self-portrait, a line drawing: a little wizard in a pointed hat holding up a glowing laptop"><img src="assets/portrait.svg" width="800" height="700" alt=""><img class="rays" src="assets/rays.svg" width="800" height="700" alt=""></div>
+    <div class="note">
+      <div role="status">
+        <p id="bug-count">7 bugs on the loose</p>
+        <h2 id="bug-title">Catch one</h2>
+        <p id="bug-text">Each one is a real bug I fixed in the store.</p>
+      </div>
+      <button type="button" id="bug-go">Catch one for me</button>
+    </div>
+  </div>
+  <canvas id="bugs" aria-hidden="true"></canvas>
 </header>
 
 <main id="main">
 <section class="band" id="project">
   <h2>Flourish &amp; Blotts Online Store</h2>
-  <p class="lead">A web shop with 109 books you can pick up, turn around and open. I took it from the first idea to production.</p>
+  <p class="lead">An online store with 109 3D books you can pick up, turn around and open. I took it from the first idea to production.</p>
   <figure><video src="assets/book.mp4" poster="assets/book.jpg" width="1216" height="744" muted loop playsinline preload="none" aria-label="A 3D book is turned around, opened, and a page is turned"></video></figure>
   <dl class="facts">
     <div><dt>What I did</dt><dd>Design, front end, back end and deployment</dd></div>
     <div><dt>Built with</dt><dd>Preact, three.js, Cloudflare Functions, D1 and Workers AI</dd></div>
     <div><dt>Languages</dt><dd>English, Japanese, Simplified and Traditional Chinese</dd></div>
-    <div class="go"><a class="btn" href="https://flourishandblotts.pages.dev">Visit the shop</a></div>
+    <div class="go"><a class="btn" href="https://flourishandblotts.pages.dev">Visit the store</a></div>
   </dl>
 </section>
 
@@ -60,10 +71,10 @@
       <dl class="par">
         <div><dt>Problem</dt><dd>Browsers limit how many WebGL contexts a page can have. A 3D canvas for each book would soon run out.</dd></div>
         <div><dt>Approach</dt><dd>One three.js renderer draws the books in turn and copies each frame to a plain 2D canvas.</dd></div>
-        <div><dt>Result</dt><dd>Every book on the page shares one context. Shelf books render once, then free their textures.</dd></div>
+        <div><dt>Result</dt><dd>Every book on the page shares one context. Books on a shelf render once, then free their textures.</dd></div>
       </dl>
   </div>
-  <div class="shelf" id="shelf" role="img" aria-label="Seven books from the shop, each with its own binding and cover"></div>
+  <div class="shelf" id="shelf" role="img" aria-label="Seven books from the store, each with its own binding and cover"></div>
 </section>
 
 <section class="band">
@@ -71,7 +82,7 @@
     <div>
       <h2>Traffic can spike without flooding the database</h2>
       <dl class="par">
-        <div><dt>Problem</dt><dd>The shop counts real visits. Writing each one could use up the database's daily limit on a busy day.</dd></div>
+        <div><dt>Problem</dt><dd>The store counts real visits. Writing each one could use up the database's daily limit on a busy day.</dd></div>
         <div><dt>Approach</dt><dd>Each server instance counts in memory and sends one batch every 15 to 20 seconds.</dd></div>
         <div><dt>Result</dt><dd>A busy instance writes no more often than a quiet one. If a write fails, it keeps the counts and backs off.</dd></div>
       </dl>
@@ -95,7 +106,7 @@
       <h2>One cover design, four languages</h2>
       <dl class="par">
         <div><dt>Problem</dt><dd>109 covers in four languages would mean 436 pieces of artwork.</dd></div>
-        <div><dt>Approach</dt><dd>The browser typesets each cover on a canvas, with the maps that make cloth and foil catch the light.</dd></div>
+        <div><dt>Approach</dt><dd>The browser typesets each cover on a canvas, using material maps so cloth and foil catch the light.</dd></div>
         <div><dt>Result</dt><dd>A new language needs a translation, not new artwork.</dd></div>
       </dl>
       <div class="langs" id="langs" role="group" aria-label="Cover language">
@@ -121,7 +132,7 @@
   <dl class="tools">
     <div><dt>Delivery</dt><dd>esbuild, content-hashed files, deployed on every push to main</dd></div>
     <div><dt>Artwork</dt><dd>A Python pipeline with Gemini, ffmpeg and Blender</dd></div>
-    <div><dt>Code</dt><dd>Written with Claude Code</dd></div>
+    <div><dt>Code</dt><dd>Written with Claude Code. I decide what to build and what ships.</dd></div>
   </dl>
 </section>
 
@@ -131,7 +142,7 @@
     <article>
       <figure><video src="assets/wall.mp4" poster="assets/wall.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="A brick is tapped, light runs along the mortar, and the wall opens onto the back office"></video></figure>
       <h3>Tap the right brick</h3>
-      <p>The staff entrance is a brick wall. Behind it is a back office with live traffic.</p>
+      <p>The staff entrance is a brick wall. Behind it is a back office with live visit counts.</p>
       <a href="https://flourishandblotts.pages.dev/admin/">Find the brick</a>
     </article>
     <article>
@@ -149,25 +160,17 @@
   </div>
 </section>
 
-<section class="band">
-  <div class="split top">
-    <h2>What I'd improve next</h2>
-    <ul class="next">
-      <li><h3>Automated tests</h3><p>The shop has none yet. Price rules and visit counting come first.</p></li>
-      <li><h3>Recovery after a GPU reset</h3><p>If the browser drops the WebGL context, the books stay still until you reload.</p></li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <footer class="band dark">
   <div class="split story">
     <h2>How I got the job in Diagon Alley</h2>
-    <p>I asked Weasleys' Wizard Wheezes if they needed a full-stack developer. They wanted someone to stack the shelves. So I tried Flourish &amp; Blotts, who had lost two hundred copies of <i>The Invisible Book of Invisibility</i> and asked if I could make a search box. The shop is online now. The books are still missing.</p>
+    <p>I asked Weasleys' Wizard Wheezes if they needed a full-stack developer. They wanted someone to stack the shelves. So I tried Flourish &amp; Blotts, who had lost two hundred copies of <i>The Invisible Book of Invisibility</i> and asked if I could make a search box. The store is online now. The books are still missing.</p>
   </div>
-  <p class="end"><a href="https://flourishandblotts.pages.dev">Visit the shop</a> <a href="https://github.com/lydiazly">GitHub</a></p>
-  <small>Flourish &amp; Blotts is a non-commercial fan project with a simulated checkout. It takes no payments or donations, and isn't affiliated with or endorsed by J.K. Rowling, her publishers or Warner Bros.</small>
+  <p class="end"><a href="https://flourishandblotts.pages.dev">Visit the store</a> <a href="https://github.com/lydiazly">GitHub</a></p>
+  <small>Flourish &amp; Blotts is an unofficial, non-commercial fan project with a simulated checkout. It takes no payments or donations, and isn't affiliated with or endorsed by J.K. Rowling, her publishers or Warner Bros.</small>
 </footer>
 <script src="main.js"></script>
+<script src="bugs.js"></script>
 </body>
 </html>
