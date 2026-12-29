@@ -49,11 +49,11 @@
 </section>
 
 <section class="band dark" id="store">
-  <h2 class="big">My answer: Flourish &amp; Blotts</h2>
+  <h2 class="big">My case study: Flourish &amp; Blotts</h2>
   <p class="lead">In a parallel universe, I'm the full-stack engineer at Flourish &amp; Blotts, the bookshop in Diagon Alley. In this one, I built their online store, with one rule.</p>
   <p class="rule">Nothing to learn when you buy. Something to find when you browse.</p>
   <p class="go"><a class="btn" href="https://books.lydiazly.com/en/">Visit the store</a> <small>The shop is imaginary and the checkout is simulated.</small></p>
-  <a class="shot" href="https://books.lydiazly.com/en/"><img src="assets/store-en.webp" width="1600" height="1000" loading="lazy" alt="The front page of the store: Not Tom’s Diary in the main display, and an almanac with a teacup"></a>
+  <a class="shot" href="https://books.lydiazly.com/en/"><img src="assets/store-en.webp" width="1600" height="1000" loading="lazy" alt="The front page of the store: Not Tom's Diary in the main display, and an almanac with a teacup"></a>
 </section>
 
 <section class="band tint">
@@ -124,7 +124,7 @@
     <details open><summary>How will readers find my shop?</summary><p>Every book, shelf and guide has its own page in each language, with text that can be read before any script runs. Search engines also get links between the languages, structured data, and a sitemap whose dates change only when a page does. After each release, the changed pages are sent to Bing and other search engines that use IndexNow.</p></details>
     <details><summary>Could a limited edition sell more copies than I have?</summary><p>Thirty signed copies go on sale each month, one per customer. Checking the stock and recording the sale happen in a single database statement, so two people can't both buy the last copy. If a slow connection sends an order twice, its number shows it is the same order. In a local test, 1,000 simulated customers went after 30 copies, and exactly 30 were sold.</p></details>
     <details><summary>What happens on a busy day, or when I change something?</summary><p>Pages are ready-made files served by Cloudflare, so opening one doesn't wait for a database. Visits are counted in memory and saved in batches. Browsers check for a new page each time, but keep scripts and fonts for up to a year, because their names change whenever their contents do. Old files stay for a week, so a page left open still works after an update.</p></details>
-    <details><summary>Will the AI make things up, or run up a bill?</summary><p>It gets only the books and shop facts that fit the question, and is told not to go beyond them. There is a limit for each visitor and for each day. If it is slow, answers in the wrong language or reaches the limit, answers written in advance take over.</p></details>
+    <details><summary>Will the AI make things up, or run up a bill?</summary><p>It gets only the books and shop facts that fit the question, and is told not to go beyond them. There is a limit for each visitor and for each day. If it is slow, replies in the wrong language or reaches the limit, answers written in advance take over.</p></details>
     <details><summary>Won't all those 3D books slow a phone down?</summary><p>All the books share one 3D renderer. A book on a shelf is drawn once, and anything off screen stops moving. Long drawing jobs are cut into short steps, so the page can still scroll and answer a tap. If nobody touches the page for 30 seconds, the animations rest.</p></details>
     <details><summary>Could a real bookshop use this?</summary><p>Not as it stands. It would need real payments, and stock and orders kept on a server for every title. What it shows is how the shop could look, feel and speak to its readers.</p></details>
   </div>
