@@ -1,5 +1,6 @@
 // The portfolio's one piece of script: demos play while on screen. No build step and no dependencies.
 {
+const zh = document.documentElement.lang.startsWith('zh');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- demos: play while on screen, with a pause button ----------
@@ -12,7 +13,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const b = document.createElement('button'); b.type = 'button';
     const draw = () => {
       const k = v.paused ? 'play' : 'pause';
-      b.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true">${ICON[k]}</svg>`; b.setAttribute('aria-label', k === 'play' ? 'Play the demo' : 'Pause the demo');
+      b.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true">${ICON[k]}</svg>`; b.setAttribute('aria-label', k === 'play' ? (zh ? '播放演示' : 'Play the demo') : (zh ? '暂停演示' : 'Pause the demo'));
     };
     b.addEventListener('click', () => { if (v.paused) { delete v.dataset.off; v.play().catch(() => {}); } else { v.dataset.off = 1; v.pause(); } });
     v.addEventListener('play', draw); v.addEventListener('pause', draw);
